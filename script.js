@@ -2,6 +2,8 @@
    RIG//SPEC — Application State, Compatibility Engine & Signature Animations
    ========================================================================== */
 
+import "./parts.js";
+
 (function () {
   "use strict";
 

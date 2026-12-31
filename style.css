@@ -1,0 +1,2207 @@
+/* ==========================================================================
+   RIG//SPEC — High-Contrast Monochrome Hardware Aesthetic
+   Inspired by Nothing Tech & Teenage Engineering
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg: #0A0A0A;
+  --surface: #141414;
+  --surface-elevated: #1A1A1A;
+  --border: #262626;
+  --border-strong: #3A3A3A;
+  --text: #FAFAFA;
+  --text-muted: #888888;
+  --active: #FFFFFF;
+  --active-fg: #0A0A0A;
+  --danger: #FF3B30;
+  --danger-bg: rgba(255, 59, 48, 0.08);
+  --grid-dot: rgba(255, 255, 255, 0.055);
+  --pill-bg: #1D1D1D;
+  --shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Blueprint Light Theme */
+[data-theme="light"] {
+  --bg: #F3F4F6;
+  --surface: #FFFFFF;
+  --surface-elevated: #EAECEF;
+  --border: #D0D4DC;
+  --border-strong: #9CA3AF;
+  --text: #0A0A0A;
+  --text-muted: #5C626E;
+  --active: #0A0A0A;
+  --active-fg: #FFFFFF;
+  --danger: #FF3B30;
+  --danger-bg: rgba(255, 59, 48, 0.09);
+  --grid-dot: rgba(10, 10, 10, 0.08);
+  --pill-bg: #EFF1F5;
+  --shadow: 0 12px 28px rgba(10, 10, 10, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.45;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  transition: background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.24s ease;
+}
+
+/* Smooth Surface Transitions on Theme Switch */
+.site-header,
+.rig-card,
+.visualizer-panel,
+.chassis-stage,
+.category-tabs,
+.active-category-bar,
+.budget-control,
+.spec-cell,
+.perf-meters {
+  transition:
+    background-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.24s ease,
+    box-shadow 0.28s ease;
+}
+
+@keyframes pageBootIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.selector-panel {
+  animation: pageBootIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.summary-panel {
+  animation: pageBootIn 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.07s both;
+}
+
+/* Subtle Hardware Dot Matrix Backdrop */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ==========================================================================
+   HEADER & BLUEPRINT TOGGLE
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  display: grid;
+  grid-template-columns: repeat(2, 6px);
+  grid-template-rows: repeat(2, 6px);
+  place-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.brand-mark .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.brand-mark .dot:last-child {
+  background: transparent;
+  border: 1.5px solid var(--text);
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.brand-logo {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.brand-logo span {
+  color: var(--text-muted);
+  margin: 0 1px;
+}
+
+.version-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  padding: 0.16rem 0.45rem;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.brand-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-top: 0.25rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--active);
+}
+
+.toggle-track {
+  width: 26px;
+  height: 13px;
+  border: 1px solid var(--text);
+  position: relative;
+  display: inline-block;
+}
+
+.toggle-indicator {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  background: var(--text);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] .toggle-indicator {
+  transform: translateX(13px);
+}
+
+/* ==========================================================================
+   TWO-COLUMN WORKSPACE (1.4fr / 1fr Desktop, Stacked Mobile)
+   ========================================================================== */
+.workspace {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 3.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.eyebrow {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.panel-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.step-progress {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 0.3rem 0.6rem;
+}
+
+/* ==========================================================================
+   CATEGORY TABS
+   ========================================================================== */
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 0.85rem;
+}
+
+.tab-btn {
+  appearance: none;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-right: 1px solid var(--border);
+  padding: 0.75rem 0.5rem;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  position: relative;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.tab-btn:last-child {
+  border-right: none;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  background: var(--surface-elevated);
+}
+
+.tab-btn.is-active {
+  background: var(--active);
+  color: var(--active-fg);
+}
+
+.tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  opacity: 0.75;
+}
+
+.tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+.tab-btn.has-selection .tab-dot {
+  background: currentColor;
+}
+
+.tab-btn.has-conflict .tab-dot {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.tab-label {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.active-category-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.category-meta {
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.compat-hint {
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ==========================================================================
+   PART CARDS GRID & HOVER LIFT
+   ========================================================================== */
+.parts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+@keyframes cardStaggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.part-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.05rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  cursor: pointer;
+  position: relative;
+  text-align: left;
+  color: var(--text);
+  min-width: 0;
+  overflow: hidden;
+  animation: cardStaggerIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--card-index, 0) * 42ms);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.2s ease;
+}
+
+.part-card:active {
+  transform: translateY(0) scale(0.992);
+}
+
+.part-card:hover {
+  border-color: var(--active);
+  transform: translateY(-2px);
+}
+
+.part-card:focus-visible {
+  outline: 2px solid var(--active);
+  outline-offset: 2px;
+}
+
+.part-card.is-selected {
+  border-color: var(--active);
+  box-shadow: inset 0 0 0 1px var(--active);
+}
+
+.part-card.is-selected.is-conflicting {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.part-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.part-card-top > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.part-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.part-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.22rem;
+  overflow-wrap: break-word;
+}
+
+.select-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.part-card.is-selected .select-badge {
+  background: var(--active);
+  color: var(--active-fg);
+  border-color: var(--active);
+  font-weight: 700;
+}
+
+.spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.spec-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.18rem 0.48rem;
+  background: var(--pill-bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.spec-pill.is-key {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.spec-pill.is-mismatch {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.part-card-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.part-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.part-watt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: STICKY RIG SUMMARY
+   ========================================================================== */
+.summary-panel {
+  position: sticky;
+  top: 5.1rem;
+}
+
+.rig-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.rig-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.status-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.34rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  background: var(--pill-bg);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.status-pill.is-compatible {
+  border-color: var(--active);
+  color: var(--text);
+}
+
+.status-pill.is-conflict {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.status-pill.shake {
+  animation: shake 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Conflict Warning Box */
+.conflict-box {
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px dashed var(--danger);
+  background: var(--danger-bg);
+}
+
+.conflict-item {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  color: var(--danger);
+  line-height: 1.45;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.conflict-item + .conflict-item {
+  margin-top: 0.4rem;
+}
+
+/* Budget Input */
+.budget-control {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.budget-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.budget-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border-strong);
+  padding-bottom: 2px;
+}
+
+.budget-input-wrap:focus-within {
+  border-bottom-color: var(--active);
+}
+
+.currency-prefix {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+#budgetInput {
+  width: 96px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: right;
+  outline: none;
+}
+
+#budgetInput::-webkit-outer-spin-button,
+#budgetInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Telemetry & Fluid Budget Bar */
+.telemetry-block {
+  margin-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.price-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.telemetry-label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.15rem;
+}
+
+.rolling-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.rolling-price.is-over-budget {
+  color: var(--danger);
+}
+
+.watt-group {
+  text-align: right;
+}
+
+.watt-readout {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.watt-readout .muted {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.watt-readout.is-conflict {
+  color: var(--danger);
+}
+
+.budget-bar-track {
+  width: 100%;
+  height: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes stripeMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 24px 0; }
+}
+
+.budget-bar-fill {
+  height: 100%;
+  background-color: var(--active);
+  width: 0%;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.budget-bar-fill.is-over {
+  background-color: var(--danger);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.24) 0,
+    rgba(255, 255, 255, 0.24) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+  background-size: 24px 24px;
+  animation: stripeMove 0.7s linear infinite;
+}
+
+.budget-meta-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45rem;
+}
+
+.mono-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.mono-meta.is-over {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   RIG STACK SLOTS & ENTRY ANIMATION
+   ========================================================================== */
+.stack-header {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin: 0.95rem 0 0.55rem;
+}
+
+.rig-stack {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+@keyframes slotSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stack-slot {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.62rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  transition: border-color 0.18s ease;
+}
+
+.stack-slot.is-filled {
+  background: var(--surface-elevated);
+}
+
+.stack-slot.animate-entry {
+  animation: slotSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stack-slot.is-conflict {
+  border: 1px dashed var(--danger);
+  background: var(--danger-bg);
+}
+
+.slot-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.slot-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.slot-cat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.slot-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.63rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  padding: 0.04rem 0.32rem;
+}
+
+.stack-slot.is-conflict .slot-tag {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.slot-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.12rem;
+}
+
+.slot-empty {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.slot-empty:hover {
+  color: var(--text);
+}
+
+.slot-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.slot-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.slot-remove {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  width: 22px;
+  height: 22px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.slot-remove:hover {
+  border-color: var(--active);
+  color: var(--text);
+}
+
+/* ==========================================================================
+   ACTION BUTTONS & TOAST
+   ========================================================================== */
+.rig-actions {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 0.65rem;
+}
+
+.btn {
+  appearance: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  padding: 0.78rem 0.9rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  transition: transform 0.14s ease, border-color 0.16s ease, opacity 0.16s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--active);
+}
+
+.btn-primary {
+  background: var(--active);
+  color: var(--active-fg);
+  border-color: var(--active);
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  background: var(--active);
+  color: var(--active-fg);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 0.65rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ==========================================================================
+   MODULE 03: LIVE CHASSIS SCHEMATIC & HARDWARE SPEC MATRIX
+   ========================================================================== */
+.visualizer-panel {
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 1.25rem;
+}
+
+.visualizer-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tier-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.tier-badge.is-conflict {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.visualizer-body {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+/* Interactive Chassis Stage */
+.chassis-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  padding: 0.75rem 0.85rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Subtle Hardware Diagnostic Scanline Sweep */
+@keyframes blueprintScan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(420px);
+    opacity: 0;
+  }
+}
+
+.stage-scanline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.035),
+    transparent
+  );
+  pointer-events: none;
+  animation: blueprintScan 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+[data-theme="light"] .stage-scanline {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(10, 10, 10, 0.04),
+    transparent
+  );
+}
+
+.stage-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--text-muted);
+  pointer-events: none;
+}
+
+.stage-corner.tl { top: 6px; left: 6px; border-top: 1px solid; border-left: 1px solid; }
+.stage-corner.tr { top: 6px; right: 6px; border-top: 1px solid; border-right: 1px solid; }
+.stage-corner.bl { bottom: 6px; left: 6px; border-bottom: 1px solid; border-left: 1px solid; }
+.stage-corner.br { bottom: 6px; right: 6px; border-bottom: 1px solid; border-right: 1px solid; }
+
+.chassis-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.svg-chassis-outer {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.svg-chassis-inner {
+  fill: var(--bg);
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.svg-chassis-foot {
+  fill: var(--surface-elevated);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.svg-shroud-line {
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+}
+
+.svg-ambient-detail line,
+.svg-ambient-detail rect {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+@keyframes powerFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.svg-traces path {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+
+.svg-traces.is-powered path {
+  stroke: var(--active);
+  stroke-width: 1.45;
+  animation: powerFlow 0.9s linear infinite;
+}
+
+.svg-traces.is-conflict path {
+  stroke: var(--danger);
+  stroke-width: 1.5;
+  animation: powerFlow 0.45s linear infinite;
+}
+
+/* Fan Rotor Spin when CPU / GPU is Equipped */
+@keyframes rotorSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rotorSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+.node-blade {
+  stroke: var(--border);
+  stroke-width: 1;
+  transition: stroke 0.2s ease;
+}
+
+.viz-node.is-equipped .node-blade {
+  stroke: var(--text-muted);
+}
+
+.viz-node.is-equipped .svg-fan-rotor {
+  animation: rotorSpinCW 3.2s linear infinite;
+}
+
+.viz-node.is-equipped .svg-fan-rotor.is-reverse {
+  animation: rotorSpinCCW 3.2s linear infinite;
+}
+
+.viz-node.is-conflict .node-blade {
+  stroke: var(--danger);
+}
+
+/* Hardware Lock-In Pulse when Installing a Part */
+@keyframes nodeLockPulse {
+  0% {
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  40% {
+    filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.55));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+}
+
+.viz-node.just-installed {
+  animation: nodeLockPulse 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Active Category Subtle Beacon */
+@keyframes activeDashMarch {
+  from { stroke-dashoffset: 14; }
+  to { stroke-dashoffset: 0; }
+}
+
+.viz-node.is-active-tab:not(.is-equipped):not(.is-conflict) .node-box {
+  stroke: var(--active);
+  stroke-dasharray: 4 3;
+  animation: activeDashMarch 0.8s linear infinite;
+}
+
+/* Interactive Component Nodes inside SVG */
+.viz-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.viz-node .node-box {
+  fill: transparent;
+  stroke: var(--border-strong);
+  stroke-width: 1.15;
+  stroke-dasharray: 4 3;
+  transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.viz-node .node-detail,
+.viz-node .node-stick {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+  transition: stroke 0.2s ease, fill 0.2s ease;
+}
+
+.viz-node .node-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  fill: var(--text-muted);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.viz-node .node-subcode {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: var(--text-muted);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.viz-node:hover .node-box,
+.viz-node.is-active-tab .node-box {
+  stroke: var(--active);
+  stroke-dasharray: none;
+}
+
+/* Equipped Component State */
+.viz-node.is-equipped .node-box {
+  fill: var(--surface-elevated);
+  stroke: var(--active);
+  stroke-width: 1.6;
+  stroke-dasharray: none;
+}
+
+.viz-node.is-equipped .node-detail {
+  stroke: var(--text-muted);
+}
+
+.viz-node.is-equipped .node-stick.is-primary {
+  fill: var(--active);
+  stroke: var(--active);
+}
+
+.viz-node.is-equipped .node-code,
+.viz-node.is-equipped .node-subcode {
+  fill: var(--text);
+}
+
+/* Conflict Component State (#FF3B30 only) */
+.viz-node.is-conflict .node-box {
+  fill: var(--danger-bg);
+  stroke: var(--danger);
+  stroke-width: 1.75;
+  stroke-dasharray: 4 2;
+}
+
+.viz-node.is-conflict .node-detail,
+.viz-node.is-conflict .node-stick.is-primary {
+  stroke: var(--danger);
+}
+
+.viz-node.is-conflict .node-code,
+.viz-node.is-conflict .node-subcode {
+  fill: var(--danger);
+}
+
+.svg-watermark {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: var(--text);
+  letter-spacing: 0.07em;
+}
+
+.svg-watermark-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 8.5px;
+  fill: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.schematic-legend {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.schematic-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  display: inline-block;
+}
+
+.legend-swatch.is-empty {
+  border: 1px dashed var(--border-strong);
+}
+
+.legend-swatch.is-online {
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--active);
+}
+
+.legend-swatch.is-focus {
+  border: 1.5px solid var(--active);
+}
+
+.legend-swatch.is-err {
+  background: var(--danger-bg);
+  border: 1px dashed var(--danger);
+}
+
+/* Spec Matrix & Performance Bars */
+.specs-readout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+@keyframes specCellRefresh {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spec-cell {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.6rem 0.7rem;
+  min-width: 0;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spec-cell:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.spec-cell.animate-refresh {
+  animation: specCellRefresh 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.spec-cell.is-conflict {
+  border: 1px dashed var(--danger);
+  background: var(--danger-bg);
+}
+
+.spec-cell-label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.2rem;
+}
+
+.spec-cell-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spec-cell.is-empty .spec-cell-val {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.spec-cell.is-conflict .spec-cell-val {
+  color: var(--danger);
+}
+
+.spec-cell-sub {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0.1rem;
+}
+
+.perf-meters {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.meter-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.3rem;
+}
+
+.meter-label-row span:last-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.meter-label-row span.is-conflict {
+  color: var(--danger);
+}
+
+.meter-track {
+  width: 100%;
+  height: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--active);
+  width: 0%;
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+
+.meter-fill.is-conflict {
+  background: var(--danger);
+}
+
+/* ==========================================================================
+   HARDWARE PRODUCT PICTURES (SVG ILLUSTRATIONS) & EXACT SPEC TABLES
+   ========================================================================== */
+.part-visual-frame {
+  width: 100%;
+  height: 92px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--text);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.part-card:hover .part-visual-frame,
+.part-card.is-selected .part-visual-frame {
+  border-color: var(--border-strong);
+}
+
+.visual-brand-tag {
+  position: absolute;
+  top: 6px;
+  left: 7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.08rem 0.35rem;
+}
+
+.part-thumb-svg {
+  width: 138px;
+  height: 82px;
+  display: block;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.part-card:hover .part-thumb-svg {
+  transform: scale(1.045);
+}
+
+.thumb-pcb {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 1.25;
+}
+
+.thumb-ihs {
+  fill: var(--surface-elevated);
+  stroke: var(--text);
+  stroke-width: 1.1;
+}
+
+.thumb-detail {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 0.9;
+}
+
+.thumb-trace-bold {
+  stroke: var(--text);
+  stroke-width: 1.6;
+}
+
+.thumb-pins {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 2 1.2;
+}
+
+.thumb-pins-box {
+  fill: var(--surface-elevated);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.thumb-cutout {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.thumb-brand {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 6px;
+  font-weight: 700;
+  fill: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.thumb-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 5.2px;
+  fill: var(--text-muted);
+}
+
+.thumb-micro {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 4.8px;
+  font-weight: 600;
+  fill: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Mini Hardware Picture inside Sticky Rig Stack */
+.slot-visual-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.slot-mini-thumb {
+  width: 46px;
+  height: 34px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+.slot-mini-thumb .part-thumb-svg {
+  width: 42px;
+  height: 28px;
+}
+
+/* MODULE 04: COMPLETE PC BUILDING CLEARANCE & EXACT DATASHEET */
+.datasheet-section {
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
+}
+
+.datasheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.build-checks-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.check-chip {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.48rem 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.check-chip.is-warn {
+  border: 1px dashed var(--danger);
+  background: var(--danger-bg);
+}
+
+.check-chip-k {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.check-chip-v {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.check-chip.is-warn .check-chip-v {
+  color: var(--danger);
+}
+
+.equipped-datasheets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.datasheet-empty {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--border-strong);
+  background: var(--bg);
+  padding: 1rem;
+  text-align: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.datasheet-card {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.datasheet-card:hover {
+  border-color: var(--active);
+  transform: translateY(-1px);
+}
+
+.datasheet-card.is-conflict {
+  border: 1px dashed var(--danger);
+  background: var(--danger-bg);
+}
+
+.datasheet-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.datasheet-thumb {
+  width: 74px;
+  height: 50px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+.datasheet-thumb .part-thumb-svg {
+  width: 68px;
+  height: 44px;
+}
+
+.datasheet-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.datasheet-cat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.datasheet-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.datasheet-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.datasheet-row {
+  display: grid;
+  grid-template-columns: minmax(105px, 38%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  padding-bottom: 0.28rem;
+  border-bottom: 1px dotted var(--border);
+}
+
+.datasheet-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.datasheet-row span:first-child {
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+}
+
+.datasheet-row span:last-child {
+  color: var(--text);
+  text-align: right;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   PRODUCT DETAIL & "INCLUDE IN BUILD?" CONFIRMATION MODAL
+   ========================================================================== */
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: modalBackdropIn 0.2s ease forwards;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  background: var(--surface);
+  border: 1px solid var(--active);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalDialogIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.modal-header {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-title {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.modal-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.22rem;
+}
+
+.modal-close {
+  appearance: none;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  width: 32px;
+  height: 32px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.modal-close:hover {
+  background: var(--active);
+  color: var(--active-fg);
+  border-color: var(--active);
+}
+
+.modal-body {
+  padding: 1.15rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.modal-hero {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.modal-visual-stage {
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 12px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+  color: var(--text);
+}
+
+.modal-visual-stage .part-thumb-svg {
+  width: 168px;
+  height: 104px;
+}
+
+.modal-hero-meta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.modal-price-block {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.modal-watt-box {
+  text-align: right;
+}
+
+.modal-watt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.modal-compat-preview {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.modal-compat-preview.is-conflict {
+  border: 1px dashed var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.modal-specs-section {
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.modal-specs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-elevated);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.modal-specs-table {
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.modal-spec-row {
+  display: grid;
+  grid-template-columns: minmax(130px, 36%) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: baseline;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.modal-spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.modal-spec-k {
+  color: var(--text-muted);
+}
+
+.modal-spec-v {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.modal-footer {
+  padding: 0.95rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.modal-prompt-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.btn-danger-outline {
+  background: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.btn-danger-outline:hover {
+  background: var(--danger-bg);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-controls {
+    width: 100%;
+  }
+
+  .theme-toggle {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .category-tabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tab-btn:nth-child(3) {
+    border-right: none;
+  }
+
+  .tab-btn:nth-child(-n+3) {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .parts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .visualizer-body {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .build-checks-bar,
+  .equipped-datasheets {
+    grid-template-columns: 1fr;
+  }
+
+  .active-category-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rig-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-spec-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .modal-spec-v {
+    text-align: left;
+  }
+
+  .modal-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

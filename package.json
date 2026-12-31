@@ -1,0 +1,14 @@
+{
+  "name": "rig-spec",
+  "version": "1.0.0",
+  "description": "RIG//SPEC — Minimalist PC Build & Compatibility Planner",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
